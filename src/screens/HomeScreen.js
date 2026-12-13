@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { FlatList, Image, ImageBackground, Pressable, ScrollView, Switch, Text, TextInput, View } from 'react-native';
 import { api } from '../api';
 import { RED, s } from '../theme';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export const CATEGORIES = ['Trending', 'Rooms', 'Iconic Cities', 'Mountain', 'Castles', 'Beach', 'Camping', 'Farm', 'Arctic', 'Dome', 'Boats'];
 
@@ -17,9 +18,18 @@ export default function HomeScreen({ onOpen }) {
     setCategory(c);
     setMessage('Loading...');
     setListings([]);
+    const key = `listings:${q}:${c}`;
     api(`/listings?q=${encodeURIComponent(q)}&category=${encodeURIComponent(c)}`)
-      .then((data) => { setListings(data); setMessage('No places found'); })
-      .catch((e) => setMessage(e.message));
+      .then((data) => {
+        setListings(data);
+        setMessage('No places found');
+        AsyncStorage.setItem(key, JSON.stringify(data)).catch(() => {});
+      })
+      .catch(async (e) => {
+        const saved = await AsyncStorage.getItem(key).catch(() => null);
+        if (saved) setListings(JSON.parse(saved));
+        else setMessage(e.message);
+      });
   };
 
   useEffect(() => load(), []);
