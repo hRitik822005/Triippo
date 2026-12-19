@@ -57,7 +57,7 @@ triippo-app/
 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/triippo-app.git
+git clone https://github.com/hRitik822005/Triippo.git
 cd triippo-app
 ```
 
@@ -70,7 +70,7 @@ npm install
 3. Set your backend address in `src/api.js`
 
 ```js
-export const API_URL = 'https://your-backend-address.com';
+export const API_URL = 'https://wanderlust-mag7.onrender.com';
 ```
 
 4. Start the app
